@@ -1,0 +1,17 @@
+menu "configure app (your_desk_buddy)"
+
+config APP_CONFIG
+    bool
+    default y
+    select ENABLE_AI_COMPONENTS
+    select ENABLE_LIBLVGL
+
+config TUYA_PRODUCT_ID
+    string "product ID of project"
+    default "yrhiwucaluo2e0tl"
+
+config ENABLE_DESK_BUDDY_CAMERA
+    def_bool ENABLE_CAMERA && ENABLE_DVP && ENABLE_COMP_AI_VIDEO_PHOTO && ENABLE_COMP_AI_PICTURE
+
+
+endmenu
