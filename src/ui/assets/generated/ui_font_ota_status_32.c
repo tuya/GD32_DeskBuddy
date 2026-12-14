@@ -1,7 +1,7 @@
 /*******************************************************************************
  * Size: 32 px
  * Bpp: 4
- * Opts: --no-compress --no-prefilter --bpp 4 --size 32 --font /usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf --symbols 正在准备升级… --format lvgl --lv-font-name ui_font_ota_status_32 --force-fast-kern-format -o apps/tuya.ai/your_desk_buddy/src/ui/assets/generated/ui_font_ota_status_32.c
+ * Opts: --no-compress --no-prefilter --bpp 4 --size 32 --font /usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf --symbols 正在准备升级… --format lvgl --lv-font-name ui_font_ota_status_32 --force-fast-kern-format -o src/ui/assets/generated/ui_font_ota_status_32.c
  ******************************************************************************/
 
 #ifdef LV_LVGL_H_INCLUDE_SIMPLE

@@ -1,6 +1,6 @@
 /**
  * @file app_ui_action.c
- * @brief Watch UI application action dispatcher.
+ * @brief Application UI action dispatcher.
  *
  * @copyright Copyright (c) 2021-2026 Tuya Inc. All Rights Reserved.
  */
