@@ -1,4 +1,4 @@
 [submodule "TuyaOpen"]
-	path = TuyaOpen
+	path = embedded/TuyaOpen
 	url = https://github.com/tuya/TuyaOpen.git
 	branch = zss/desk_buddy
