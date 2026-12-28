@@ -4,6 +4,6 @@
 
 - [embedded/](embedded/README.md) contains the GD32H77EI firmware, its build configuration, and the TuyaOpen submodule.
 - [miniapp/](miniapp/) is reserved for mini app code.
-- [docs/](docs/) contains product documentation.
+- [embedded/docs/](embedded/docs/) contains product documentation.
 
 Run `git submodule update --init --recursive` from the repository root, then `cd embedded` before setting up TuyaOpen and running `tos.py`.

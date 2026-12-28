@@ -38,7 +38,7 @@ This application comes from TuyaOpen’s `apps/tuya.ai/your_desk_buddy`. See the
 
 ## Documentation
 
-- [H77E product manual](../docs/说明书-H77E修订版20261211.pdf)
+- [H77E product manual](docs/说明书-H77E修订版20261211.pdf)
 
 ## User Guide
 
