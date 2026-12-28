@@ -1,9 +1,0 @@
-node_modules/
-dist/
-.tuyaopen/
-.env*
-*.log
-.cache/
-.vscode/
-.idea/
-.DS_Store
