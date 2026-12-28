@@ -1,10 +1,8 @@
 # H77EI Desk Buddy 适配指南
 
-> 本文记录原 TuyaOpen 仓库的历史移植过程。当前独立工程请使用[编译指南](../README_zh.md)，无需重复应用补丁。
+> 以下步骤仅用于复现早期独立适配包。当前工程请使用[编译指南](../README_zh.md)，无需检出旧版或导入补丁。
 
-> 以下步骤仅用于复现早期独立移植包。使用当前仓库时，请按[应用说明](../README.md)构建，跳过旧版检出和补丁导入。
-
-本包对应 `GD32H77EIW`、`GD32H77EI_DESK_BUDDY` 和 `your_desk_buddy 1.0.1`。H77EI 的 Watch UI 使用 `GD32H77EI_DESK_BUDDY` 目录内独立的板级实现。
+本包对应 `GD32H77EIW`、`GD32H77EI_DESK_BUDDY` 和应用版本 `1.0.1`。H77EI 的 Watch UI 使用 `GD32H77EI_DESK_BUDDY` 目录内独立的板级实现。
 
 ## 基线与文件
 
@@ -65,12 +63,12 @@ tar -xzf "$PORT_PACKAGE/dependencies/opus-1.3.1-upstream.tar.gz"   -C src/tuya_a
 cd "$PORT_WORKTREE"
 export GD32H77X_TOOLCHAIN=/path/to/gcc-arm-none-eabi-10.3-2021.10
 . ./export.sh
-cd apps/tuya.ai/your_desk_buddy
+cd "${APP_DIR:?请将 APP_DIR 设为适配包中应用目录的绝对路径}"
 tos.py config choice -c GD32H77EI_DESK_BUDDY.config
 tos.py build
 ```
 
-验收构建摘要中的板型和芯片应分别为 `GD32H77EI_DESK_BUDDY`、`GD32H77EIW`。编译参数含 `-mno-unaligned-access`。生成文件位于 `dist/your_desk_buddy_1.0.1/`，其中 `Watch_RTOS.hex` 供 GD-Link 烧录。
+验收构建摘要中的板型和芯片应分别为 `GD32H77EI_DESK_BUDDY`、`GD32H77EIW`。编译参数含 `-mno-unaligned-access`。生成文件位于应用目录的 `dist/` 下，其中 `Watch_RTOS.hex` 供 GD-Link 烧录。
 
 如需绑定目标产品，在选择板型后通过 `tos.py config set 'CONFIG_TUYA_PRODUCT_ID="实际产品PID"'` 更新产品 ID，再重新编译。设备授权用目标板自己的 UUID 和 AuthKey，可通过 CLI 授权或在目标电脑本地维护 `include/tuya_config_secrets.h`。包内烧录文件按仓库默认授权占位构建。
 
@@ -78,7 +76,7 @@ tos.py build
 
 | 层级 | 核对内容 |
 | --- | --- |
-| 应用 | `apps/tuya.ai/your_desk_buddy/src/ui/` 是 Watch UI。应用 CMake 注册页面、字体和 GIF，`desk_buddy_ui.c` 处理编码器、状态栏和页面事件，`desk_buddy_camera.c` 接预览、拍照和识图 |
+| 应用 | 应用目录下的 `src/ui/` 是 Watch UI。应用 CMake 注册页面、字体和 GIF，`desk_buddy_ui.c` 处理编码器、状态栏和页面事件，`desk_buddy_camera.c` 接预览、拍照和识图 |
 | H77EI 板级 | `boards/GD32H77X/GD32H77EI_DESK_BUDDY/` 管理板型、Flash 分区、PSRAM 和平台参数，Watch 构建使用 H77EI 目录内的板级实现 |
 | 显示与触摸 | ST77916 走 SPI3/QSPI，单线命令、四线像素，360 × 360 RGB565、0°、局部双缓冲。CST816x 走 I²C2，PH4 下降沿唤醒触摸任务 |
 | 共享 I²C2 | PH7 / PH8，100 kHz。CST816x `0x15`、SC7A20 `0x19`、PCF8563 `0x51`。SC7A20 使用 PF12 上升沿、10 Hz、±2 g，编码器 PB12 与 PF12 共用 EXTI12，因此编码器采用轮询 |
@@ -86,7 +84,7 @@ tos.py build
 | PSRAM | 8 MiB 八线 DDR、75 MHz，映射窗口 `0x90000000`，分配池从 `0x90400000` 开始。沿用对齐 32 位访问和安全拷贝接口 |
 | 联网与音频 | VW553 走 SPI1，CI3422 走 UART3。模块固件和校验文件见 H77EI 板目录下的 `firmware/` |
 
-应用补丁后可查阅 `apps/tuya.ai/your_desk_buddy/docs/H77EI_PERIPHERALS_zh.md` 和 `WATCH_UI_NAVIGATION_zh.md`。若要让外设文档中的原理图链接在目标仓库内也可打开，将包内原理图按原文件名复制到目标仓库的 `platform/document/`。
+应用补丁后可查阅 [外设说明](H77EI_PERIPHERALS_zh.md)和[界面操作指南](WATCH_UI_NAVIGATION_zh.md)。若要让外设文档中的原理图链接在目标仓库内也可打开，将包内原理图按原文件名复制到目标仓库的 `platform/document/`。
 
 ## 烧录与检查
 

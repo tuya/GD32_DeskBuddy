@@ -7,7 +7,7 @@
 ## 对照范围
 
 - 参考包为 `GD32_DeskBuddy.zip`，SHA-256 为 `535e923f3dadb9c0d77b0ea7190011e03d62521db3eb7cf7727c0e2d387690be`。依据应用源码、板型配置、`patches/sdk.patch`、`patches/platform.patch`、中文说明及随附固件清单。参考包中的可选开关不代表出厂固件已启用。
-- 应用版本为 `your_desk_buddy 1.0.1`。平台版本见 [platform_config.yaml](../TuyaOpen/platform/platform_config.yaml)，GD32H77X 为 `46ce131`，GD32 为 `65f23f2`。板测使用的 VW553 镜像以文末 SPI 构建记录为准。
+- 应用版本为 `gd32_desk_buddy 1.0.1`。平台版本见 [platform_config.yaml](../TuyaOpen/platform/platform_config.yaml)，GD32H77X 为 `46ce131`，GD32 为 `65f23f2`。板测使用的 VW553 镜像以文末 SPI 构建记录为准。
 - “已实测”限定在对应测试场景。“待验”表示已找到实现，仍需验证完整流程。“缺口”表示参考工程有对应行为，当前未找到等效处理。“待决定”表示存在产品选择或硬件约束，不直接照搬。
 - 参考工程路径均相对于压缩包内的 `GD32_DeskBuddy/`。当前工程入口见[应用事件](../src/tuya_main.c)、[UI 与硬件桥接](../src/desk_buddy_ui.c)、[页面路由](../src/ui/ui_app.c)和[交互说明](WATCH_UI_NAVIGATION_zh.md)。
 

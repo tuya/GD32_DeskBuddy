@@ -5,7 +5,7 @@
 面向 `GD32H77EI_DESK_BUDDY`（主控 `GD32H77EIW`）的桌面陪伴设备应用，基于
 TuyaOpen AI Chat 组件，采用基于 LVGL v9 的 360 × 360 圆形屏界面。
 
-本工程移植自 TuyaOpen 的 `apps/tuya.ai/your_desk_buddy`。详见[相册、产测与外置资源说明](docs/APPLICATION_zh.md)和[界面操作指南](docs/WATCH_UI_NAVIGATION_zh.md)。**重刷外置资源镜像会覆盖相册，请先备份照片。**
+使用说明见[相册、产测与外置资源说明](docs/APPLICATION_zh.md)和[界面操作指南](docs/WATCH_UI_NAVIGATION_zh.md)。**重刷外置资源镜像会覆盖相册，请先备份照片。**
 
 ## 主要功能
 

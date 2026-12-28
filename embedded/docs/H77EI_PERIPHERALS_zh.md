@@ -1,6 +1,6 @@
 # H77E Desk Buddy 外设及配置
 
-本文对应 `your_desk_buddy 1.0.1`、板型 `GD32H77EI_DESK_BUDDY` 和主控 `GD32H77EIW`。平台版本由 [platform_config.yaml](../TuyaOpen/platform/platform_config.yaml) 指定。H77E 的 Watch UI 构建使用 H77E 板级目录内的显示、输入、音频和电源代码。平台时钟、PSRAM 和网络接线取自 H77E 板级配置，Flash 布局使用芯片默认分区表。以下为当前固件的代码和构建配置，实测频率及波形以板上测量为准。[应用配置](../config/GD32H77EI_DESK_BUDDY.config) · [H77E 板级构建入口](../TuyaOpen/boards/GD32H77X/GD32H77EI_DESK_BUDDY/CMakeLists.txt) · [H77E 平台配置](../TuyaOpen/boards/GD32H77X/GD32H77EI_DESK_BUDDY/platform_config/gd32h77x.config)
+本文对应 `gd32_desk_buddy 1.0.1`、板型 `GD32H77EI_DESK_BUDDY` 和主控 `GD32H77EIW`。平台版本由 [platform_config.yaml](../TuyaOpen/platform/platform_config.yaml) 指定。H77E 的 Watch UI 构建使用 H77E 板级目录内的显示、输入、音频和电源代码。平台时钟、PSRAM 和网络接线取自 H77E 板级配置，Flash 布局使用芯片默认分区表。以下为当前固件的代码和构建配置，实测频率及波形以板上测量为准。[应用配置](../config/GD32H77EI_DESK_BUDDY.config) · [H77E 板级构建入口](../TuyaOpen/boards/GD32H77X/GD32H77EI_DESK_BUDDY/CMakeLists.txt) · [H77E 平台配置](../TuyaOpen/boards/GD32H77X/GD32H77EI_DESK_BUDDY/platform_config/gd32h77x.config)
 
 ## 外设一览
 
@@ -25,7 +25,7 @@
 
 ## 内存分布
 
-下表为 `your_desk_buddy 1.0.1` 的链接结果和运行时配置。AXI SRAM 的 FreeRTOS 堆容量和 DTCM 任务堆容量来自链接器，运行时剩余量随任务、联网、界面和拍照状态变化。
+下表为 `gd32_desk_buddy 1.0.1` 的链接结果和运行时配置。AXI SRAM 的 FreeRTOS 堆容量和 DTCM 任务堆容量来自链接器，运行时剩余量随任务、联网、界面和拍照状态变化。
 
 | 区域 | 地址 | 容量或占用 |
 | --- | --- | --- |

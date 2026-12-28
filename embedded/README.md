@@ -6,7 +6,7 @@ A desktop companion application for `GD32H77EI_DESK_BUDDY` (MCU: `GD32H77EIW`).
 It is built on the TuyaOpen AI Chat components and uses a 360 × 360 round
 LVGL v9 user interface.
 
-This application comes from TuyaOpen’s `apps/tuya.ai/your_desk_buddy`. See the [application and external storage guide (Chinese)](docs/APPLICATION_zh.md). **Back up photos before flashing the external asset image. It overwrites the album.**
+See the [application and external storage guide (Chinese)](docs/APPLICATION_zh.md). **Back up photos before flashing the external asset image. It overwrites the album.**
 
 ## Main Features
 
