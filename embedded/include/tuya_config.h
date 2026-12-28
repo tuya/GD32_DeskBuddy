@@ -27,7 +27,7 @@
  */
 
 #ifndef TUYA_PRODUCT_ID
-#define TUYA_PRODUCT_ID "yrhiwucaluo2e0tl"
+#define TUYA_PRODUCT_ID "30wvna79ypvjhg8y"
 #endif
 
 /* Real credentials live in a gitignored tuya_config_secrets.h, as they do for
